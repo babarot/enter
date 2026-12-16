@@ -42,6 +42,19 @@ cd enter
 make build
 ```
 
+## Verifying a release
+
+Each asset of a release, and its checksums file, comes with a [build provenance attestation](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds) made by the release workflow. Check that an asset you downloaded was built by that workflow from this repository with the [GitHub CLI](https://cli.github.com/manual/gh_attestation_verify):
+
+```bash
+gh attestation verify enter_Linux_x86_64.tar.gz \
+  --repo babarot/enter \
+  --signer-workflow babarot/enter/.github/workflows/release.yaml \
+  --source-ref refs/heads/main
+```
+
+A checksum taken from the same release only shows that the download matches that release; the attestation also shows that the asset was built by this repository's release workflow, not uploaded from somewhere else. Releases before the first one with attestations have none.
+
 ## Setup
 
 Add to your shell config:
