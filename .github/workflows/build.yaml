@@ -15,6 +15,7 @@ jobs:
       matrix:
         os: ['ubuntu-latest', 'macos-latest']
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     permissions:
@@ -37,8 +38,9 @@ jobs:
       - name: Extract coverage
         if: runner.os == 'Linux' && github.ref == 'refs/heads/main'
         run: |
+          set -o pipefail
           COVERAGE=$(go tool cover -func=coverage.out | grep total | awk '{print $3}' | sed 's/%//')
-          echo "COVERAGE=$COVERAGE" >> $GITHUB_ENV
+          echo "COVERAGE=$COVERAGE" >> "$GITHUB_ENV"
       - name: Update coverage badge
         if: runner.os == 'Linux' && github.ref == 'refs/heads/main'
         uses: Schneegans/dynamic-badges-action@28b0fa8bdeb46170ac397105ece0c1fe58f68910 # v1.9.0
