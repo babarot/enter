@@ -18,6 +18,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Before anything is tagged: a release cannot be finished with a token
+      # that no longer works
+      - name: Check that TAP_GITHUB_TOKEN can push
+        uses: ./.github/actions/check-publishing-token
+        with:
+          token: ${{ secrets.TAP_GITHUB_TOKEN }}
+          repository: babarot/homebrew-tap
+      - name: Check that NUR_GITHUB_TOKEN can push
+        uses: ./.github/actions/check-publishing-token
+        with:
+          token: ${{ secrets.NUR_GITHUB_TOKEN }}
+          repository: babarot/nur-packages
       - name: Run tagpr
         uses: Songmu/tagpr@7ebae2dcc300132baa7cc9dd108c8923b07fc366 # v1.20.3
         env:
